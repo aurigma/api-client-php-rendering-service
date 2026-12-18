@@ -399,7 +399,7 @@ try {
 ## `renderingJobsGetAll()`
 
 ```php
-renderingJobsGetAll($status, $project_id, $project_order_id, $skip, $take, $sorting, $tenant_id): \Aurigma\RenderingService\Model\PagedOfRenderingJobDto
+renderingJobsGetAll($status, $project_id, $project_order_id, $project_owner_id, $skip, $take, $sorting, $tenant_id): \Aurigma\RenderingService\Model\PagedOfRenderingJobDto
 ```
 
 Returns all rendering jobs relevant to the specified query parameters.
@@ -440,13 +440,14 @@ $apiInstance = new Aurigma\RenderingService\Api\RenderingJobsApi(
 $status = new \Aurigma\RenderingService\Model\\Aurigma\RenderingService\Model\RenderingJobStatus(); // \Aurigma\RenderingService\Model\RenderingJobStatus | Rendering job status filter.
 $project_id = 56; // int | Rendering job associated project filter.
 $project_order_id = 'project_order_id_example'; // string | Rendering job associated project order filter.
+$project_owner_id = 'project_owner_id_example'; // string | Rendering job associated project owner identifier.
 $skip = 56; // int | Defines page start offset from beginning of sorted result list.
 $take = 56; // int | Defines page length (how much consequent items of sorted result list should be taken).
 $sorting = 'sorting_example'; // string | Defines sorting order of result list e.g.: \"Title ASC, LastModified DESC\".
 $tenant_id = 56; // int | Tenant ID.
 
 try {
-    $result = $apiInstance->renderingJobsGetAll($status, $project_id, $project_order_id, $skip, $take, $sorting, $tenant_id);
+    $result = $apiInstance->renderingJobsGetAll($status, $project_id, $project_order_id, $project_owner_id, $skip, $take, $sorting, $tenant_id);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling RenderingJobsApi->renderingJobsGetAll: ', $e->getMessage(), PHP_EOL;
@@ -460,6 +461,7 @@ try {
 | **status** | [**\Aurigma\RenderingService\Model\RenderingJobStatus**](../Model/.md)| Rendering job status filter. | [optional] |
 | **project_id** | **int**| Rendering job associated project filter. | [optional] |
 | **project_order_id** | **string**| Rendering job associated project order filter. | [optional] |
+| **project_owner_id** | **string**| Rendering job associated project owner identifier. | [optional] |
 | **skip** | **int**| Defines page start offset from beginning of sorted result list. | [optional] |
 | **take** | **int**| Defines page length (how much consequent items of sorted result list should be taken). | [optional] |
 | **sorting** | **string**| Defines sorting order of result list e.g.: \&quot;Title ASC, LastModified DESC\&quot;. | [optional] |

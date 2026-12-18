@@ -1986,6 +1986,7 @@ class RenderingJobsApi
      * @param  \Aurigma\RenderingService\Model\RenderingJobStatus $status Rendering job status filter. (optional)
      * @param  int $project_id Rendering job associated project filter. (optional)
      * @param  string $project_order_id Rendering job associated project order filter. (optional)
+     * @param  string $project_owner_id Rendering job associated project owner identifier. (optional)
      * @param  int $skip Defines page start offset from beginning of sorted result list. (optional)
      * @param  int $take Defines page length (how much consequent items of sorted result list should be taken). (optional)
      * @param  string $sorting Defines sorting order of result list e.g.: \&quot;Title ASC, LastModified DESC\&quot;. (optional)
@@ -1996,9 +1997,9 @@ class RenderingJobsApi
      * @throws \InvalidArgumentException
      * @return \Aurigma\RenderingService\Model\PagedOfRenderingJobDto
      */
-    public function renderingJobsGetAll($status = null, $project_id = null, $project_order_id = null, $skip = null, $take = null, $sorting = null, $tenant_id = null, string $contentType = self::contentTypes['renderingJobsGetAll'][0])
+    public function renderingJobsGetAll($status = null, $project_id = null, $project_order_id = null, $project_owner_id = null, $skip = null, $take = null, $sorting = null, $tenant_id = null, string $contentType = self::contentTypes['renderingJobsGetAll'][0])
     {
-        list($response) = $this->renderingJobsGetAllWithHttpInfo($status, $project_id, $project_order_id, $skip, $take, $sorting, $tenant_id, $contentType);
+        list($response) = $this->renderingJobsGetAllWithHttpInfo($status, $project_id, $project_order_id, $project_owner_id, $skip, $take, $sorting, $tenant_id, $contentType);
         return $response;
     }
 
@@ -2010,6 +2011,7 @@ class RenderingJobsApi
      * @param  \Aurigma\RenderingService\Model\RenderingJobStatus $status Rendering job status filter. (optional)
      * @param  int $project_id Rendering job associated project filter. (optional)
      * @param  string $project_order_id Rendering job associated project order filter. (optional)
+     * @param  string $project_owner_id Rendering job associated project owner identifier. (optional)
      * @param  int $skip Defines page start offset from beginning of sorted result list. (optional)
      * @param  int $take Defines page length (how much consequent items of sorted result list should be taken). (optional)
      * @param  string $sorting Defines sorting order of result list e.g.: \&quot;Title ASC, LastModified DESC\&quot;. (optional)
@@ -2020,9 +2022,9 @@ class RenderingJobsApi
      * @throws \InvalidArgumentException
      * @return array of \Aurigma\RenderingService\Model\PagedOfRenderingJobDto, HTTP status code, HTTP response headers (array of strings)
      */
-    public function renderingJobsGetAllWithHttpInfo($status = null, $project_id = null, $project_order_id = null, $skip = null, $take = null, $sorting = null, $tenant_id = null, string $contentType = self::contentTypes['renderingJobsGetAll'][0])
+    public function renderingJobsGetAllWithHttpInfo($status = null, $project_id = null, $project_order_id = null, $project_owner_id = null, $skip = null, $take = null, $sorting = null, $tenant_id = null, string $contentType = self::contentTypes['renderingJobsGetAll'][0])
     {
-        $request = $this->renderingJobsGetAllRequest($status, $project_id, $project_order_id, $skip, $take, $sorting, $tenant_id, $contentType);
+        $request = $this->renderingJobsGetAllRequest($status, $project_id, $project_order_id, $project_owner_id, $skip, $take, $sorting, $tenant_id, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -2140,6 +2142,7 @@ class RenderingJobsApi
      * @param  \Aurigma\RenderingService\Model\RenderingJobStatus $status Rendering job status filter. (optional)
      * @param  int $project_id Rendering job associated project filter. (optional)
      * @param  string $project_order_id Rendering job associated project order filter. (optional)
+     * @param  string $project_owner_id Rendering job associated project owner identifier. (optional)
      * @param  int $skip Defines page start offset from beginning of sorted result list. (optional)
      * @param  int $take Defines page length (how much consequent items of sorted result list should be taken). (optional)
      * @param  string $sorting Defines sorting order of result list e.g.: \&quot;Title ASC, LastModified DESC\&quot;. (optional)
@@ -2149,9 +2152,9 @@ class RenderingJobsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function renderingJobsGetAllAsync($status = null, $project_id = null, $project_order_id = null, $skip = null, $take = null, $sorting = null, $tenant_id = null, string $contentType = self::contentTypes['renderingJobsGetAll'][0])
+    public function renderingJobsGetAllAsync($status = null, $project_id = null, $project_order_id = null, $project_owner_id = null, $skip = null, $take = null, $sorting = null, $tenant_id = null, string $contentType = self::contentTypes['renderingJobsGetAll'][0])
     {
-        return $this->renderingJobsGetAllAsyncWithHttpInfo($status, $project_id, $project_order_id, $skip, $take, $sorting, $tenant_id, $contentType)
+        return $this->renderingJobsGetAllAsyncWithHttpInfo($status, $project_id, $project_order_id, $project_owner_id, $skip, $take, $sorting, $tenant_id, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -2167,6 +2170,7 @@ class RenderingJobsApi
      * @param  \Aurigma\RenderingService\Model\RenderingJobStatus $status Rendering job status filter. (optional)
      * @param  int $project_id Rendering job associated project filter. (optional)
      * @param  string $project_order_id Rendering job associated project order filter. (optional)
+     * @param  string $project_owner_id Rendering job associated project owner identifier. (optional)
      * @param  int $skip Defines page start offset from beginning of sorted result list. (optional)
      * @param  int $take Defines page length (how much consequent items of sorted result list should be taken). (optional)
      * @param  string $sorting Defines sorting order of result list e.g.: \&quot;Title ASC, LastModified DESC\&quot;. (optional)
@@ -2176,10 +2180,10 @@ class RenderingJobsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function renderingJobsGetAllAsyncWithHttpInfo($status = null, $project_id = null, $project_order_id = null, $skip = null, $take = null, $sorting = null, $tenant_id = null, string $contentType = self::contentTypes['renderingJobsGetAll'][0])
+    public function renderingJobsGetAllAsyncWithHttpInfo($status = null, $project_id = null, $project_order_id = null, $project_owner_id = null, $skip = null, $take = null, $sorting = null, $tenant_id = null, string $contentType = self::contentTypes['renderingJobsGetAll'][0])
     {
         $returnType = '\Aurigma\RenderingService\Model\PagedOfRenderingJobDto';
-        $request = $this->renderingJobsGetAllRequest($status, $project_id, $project_order_id, $skip, $take, $sorting, $tenant_id, $contentType);
+        $request = $this->renderingJobsGetAllRequest($status, $project_id, $project_order_id, $project_owner_id, $skip, $take, $sorting, $tenant_id, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -2223,6 +2227,7 @@ class RenderingJobsApi
      * @param  \Aurigma\RenderingService\Model\RenderingJobStatus $status Rendering job status filter. (optional)
      * @param  int $project_id Rendering job associated project filter. (optional)
      * @param  string $project_order_id Rendering job associated project order filter. (optional)
+     * @param  string $project_owner_id Rendering job associated project owner identifier. (optional)
      * @param  int $skip Defines page start offset from beginning of sorted result list. (optional)
      * @param  int $take Defines page length (how much consequent items of sorted result list should be taken). (optional)
      * @param  string $sorting Defines sorting order of result list e.g.: \&quot;Title ASC, LastModified DESC\&quot;. (optional)
@@ -2232,8 +2237,9 @@ class RenderingJobsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function renderingJobsGetAllRequest($status = null, $project_id = null, $project_order_id = null, $skip = null, $take = null, $sorting = null, $tenant_id = null, string $contentType = self::contentTypes['renderingJobsGetAll'][0])
+    public function renderingJobsGetAllRequest($status = null, $project_id = null, $project_order_id = null, $project_owner_id = null, $skip = null, $take = null, $sorting = null, $tenant_id = null, string $contentType = self::contentTypes['renderingJobsGetAll'][0])
     {
+
 
 
 
@@ -2272,6 +2278,15 @@ class RenderingJobsApi
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
             $project_order_id,
             'projectOrderId', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $project_owner_id,
+            'projectOwnerId', // param base name
             'string', // openApiType
             'form', // style
             true, // explode
